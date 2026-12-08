@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Mar  4 20:04:23 2024
+
+@author: themis
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+plt.style.use('seaborn-whitegrid')
+from scipy.interpolate import interp1d
+from scipy import interpolate
+
+offset_sim = 1
+
+pt_x = 2
+pt_y = 1
+
+coords1_sim = np.array([])
+coords2_sim = np.array([])
+
+b = int(2 * np.pi // 0.5)
+points = np.zeros((b + 1, 3))
+i = 0
+j = 0
+while i < 2 * np.pi:
+    points[j, 0] = i
+    points[j, 1] = np.sin(i)
+    points[j, 2] = np.sin(i) + float(offset_sim)
+    i += 0.5
+    j += 1
+
+len_x = len(points[:, 0])
+
+f1 = interp1d(points[:, 0], points[:, 1], kind='cubic')
+f2 = interp1d(points[:, 0], points[:, 2], kind='cubic')
+
+x_new = np.linspace(0, b // 2, num=5 * len_x, endpoint=True)
+y_new = f1(x_new)
+y_new2 = f2(x_new)
+
+coords1_sim = np.zeros((len(x_new), 2))
+coords1_sim[:, 0] = x_new
+coords1_sim[:, 1] = y_new
+
+coords2_sim = np.zeros((len(x_new), 2))
+coords2_sim[:, 0] = x_new
+coords2_sim[:, 1] = y_new2
+
+fig6 = plt.figure()
+ax6 = fig6.add_subplot(1, 1, 1)
+ax6.axis('equal')
+ax6.plot(coords1_sim[:, 0], coords1_sim[:, 1])
+ax6.plot(coords2_sim[:, 0], coords2_sim[:, 1])
+circle = [plt.Circle((pt_x, pt_y), float(0.2), color='k', fill=False)]
+ax6.add_patch(circle[0])
+ax6.axis('equal')
+ax6.plot(pt_x, pt_y, 'o', color='r')
+plt.savefig("example_env")

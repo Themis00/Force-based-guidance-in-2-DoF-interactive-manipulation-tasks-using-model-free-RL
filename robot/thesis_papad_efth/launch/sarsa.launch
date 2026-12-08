@@ -1,0 +1,6 @@
+<launch>
+   <arg name="venv" value="/home/themis/anaconda3/bin/python3" />
+   <node name="sarsa_node" pkg="thesis_papad_efth" type="sarsa.py" output="screen" cwd="node" launch-prefix = "$(arg venv)" >
+   </node>
+
+</launch>
