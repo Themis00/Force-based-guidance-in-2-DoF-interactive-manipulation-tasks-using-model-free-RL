@@ -1,6 +1,6 @@
 # Force-feedback robot motion planning with reinforcement learning
 
-Code of the diploma thesis *"Robot Motion Planning with Force Feedback in Interactive Manipulation Tasks Using Reinforcement Learning"* (E. Papadimitriou, 2024).
+Code of the diploma thesis *"Force-based guidance in 2-DoF interactive manipulation tasks using model-free reinforcement learning"* (E. Papadimitriou, 2024).
 
 A policy learns to twist and bend an object (a mechanical mushroom) while keeping the applied torques low. It is trained with episodic linear semi-gradient SARSA, using RBF features over continuous states (force magnitude and direction) and actions (motion direction), with count-based adaptive exploration and learning rate.
 
