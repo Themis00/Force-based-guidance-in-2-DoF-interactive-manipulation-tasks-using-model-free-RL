@@ -36,4 +36,4 @@ Paths in the scripts and the launch file are those of the original machines.
 
 ## Acknowledgements
 
-The simulation environment and parts of the code structure are based on the work of Theofania Karampela. The implementation of the learning method (linear semi-gradient SARSA with RBF features), the adaptive exploration and learning rate, and the real-robot experiment are part of this thesis.
+The simulation environment and parts of the code structure are based on the work of @TheofaniaK. The implementation of the learning method (linear semi-gradient SARSA with RBF features), the adaptive exploration and learning rate, and the real-robot experiment are part of this thesis.
